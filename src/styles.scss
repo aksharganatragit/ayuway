@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-100 text-charcoal font-body antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-sage-800;
+  }
+
+  ::selection {
+    @apply bg-turmeric-300 text-sage-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cream-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-sage-300 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-sage-500;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-turmeric-500 px-6 py-3 font-display font-semibold text-sage-900 shadow-soft transition-all duration-300 hover:bg-turmeric-400 hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turmeric-600 focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-sage-700 bg-transparent px-6 py-3 font-display font-semibold text-sage-800 transition-all duration-300 hover:bg-sage-700 hover:text-cream hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-700 focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 font-medium text-sage-800 transition-all duration-200 hover:bg-sage-100;
+  }
+
+  .card-surface {
+    @apply rounded-3xl bg-white shadow-card transition-all duration-500 hover:shadow-hover;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-sage-100 px-3 py-1 text-xs font-medium text-sage-800;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-sage-200 bg-white px-4 py-3 font-body text-charcoal placeholder:text-charcoal-soft transition-all duration-200 focus:border-sage-500 focus:outline-none focus:ring-2 focus:ring-sage-200;
+  }
+
+  .section-padding {
+    @apply px-4 py-16 sm:px-6 md:px-8 md:py-24 lg:px-12;
+  }
+
+  .max-container {
+    @apply mx-auto w-full max-w-7xl;
+  }
+
+  .gradient-sage {
+    background: linear-gradient(135deg, #F5F9F2 0%, #E9F1E3 50%, #D4E4C9 100%);
+  }
+
+  .gradient-turmeric {
+    background: linear-gradient(135deg, #FEF9EC 0%, #FCF1D2 50%, #F8E0A4 100%);
+  }
+
+  .gradient-hero {
+    background: radial-gradient(ellipse at top left, #E9F1E3 0%, #FAF6EC 45%, #FCF1D2 100%);
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+    background-size: 200% 100%;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+}
+
+/* =========================================================
+   Hero — Kenkarsudha bottle with breathing aura + 5-ingredient orbit
+   ========================================================= */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.hero-stage .aura {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  animation: auraBreath 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.hero-stage .aura-1 {
+  inset: 18%;
+  background: radial-gradient(circle, rgba(232, 196, 104, 0.45) 0%, rgba(232, 196, 104, 0) 65%);
+}
+.hero-stage .aura-2 {
+  inset: 12%;
+  animation-delay: -1.8s;
+  background: radial-gradient(circle, rgba(123, 165, 104, 0.32) 0%, rgba(123, 165, 104, 0) 65%);
+}
+.hero-stage .aura-3 {
+  inset: 6%;
+  animation-delay: -3.6s;
+  background: radial-gradient(circle, rgba(184, 212, 227, 0.32) 0%, rgba(184, 212, 227, 0) 65%);
+}
+
+@keyframes auraBreath {
+  0%, 100% { transform: scale(0.82); opacity: 0; }
+  45%, 55% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Orbit — rotates around stage center. Can contain multiple slots. */
+.hero-stage .orbit {
+  position: absolute;
+  inset: 0;
+  animation: orbitSpin var(--orb-dur, 30s) linear infinite;
+  animation-direction: var(--orb-dir, normal);
+  animation-delay: var(--orb-start, 0s);
+  pointer-events: none;
+  will-change: transform;
+}
+/* Slot — static sub-rotation so multiple ingredients can share one orbit */
+.hero-stage .orbit-slot {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--slot-angle, 0deg));
+}
+/* Ingredient — sits at top edge of slot at --orb-top offset,
+   counter-rotates to cancel orbit + slot rotation so it stays upright. */
+.hero-stage .orbit .ingredient {
+  position: absolute;
+  left: 50%;
+  top: var(--orb-top, 4%);
+  pointer-events: auto;
+  animation: orbitCounter var(--orb-dur, 30s) linear infinite;
+  animation-direction: var(--orb-dir, normal);
+  animation-delay: var(--orb-start, 0s);
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes orbitCounter {
+  from { transform: translate(-50%, 0) rotate(calc(var(--slot-angle, 0deg) * -1)); }
+  to   { transform: translate(-50%, 0) rotate(calc(var(--slot-angle, 0deg) * -1 - 360deg)); }
+}
+
+.hero-stage:hover .orbit,
+.hero-stage:hover .orbit .ingredient {
+  animation-play-state: paused;
+}
+
+.hero-stage .ingredient-chip {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(62, 92, 58, 0.12), 0 2px 4px rgba(62, 92, 58, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: help;
+}
+.hero-stage .ingredient-chip:hover {
+  transform: scale(1.18);
+  box-shadow: 0 10px 28px rgba(62, 92, 58, 0.18), 0 4px 8px rgba(62, 92, 58, 0.1);
+}
+.hero-stage .ingredient-label {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #1F2421;
+  color: #FAF6EC;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.hero-stage .ingredient-label::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: #1F2421;
+}
+.hero-stage .ingredient-chip:hover + .ingredient-label {
+  opacity: 1;
+}
+
+.hero-stage .bottle-wrap {
+  position: absolute;
+  inset: 24%;
+  display: grid;
+  place-items: center;
+  animation: bottleFloat 7s ease-in-out infinite;
+}
+@keyframes bottleFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@media (max-width: 640px) {
+  .hero-stage .ingredient-chip {
+    width: 46px;
+    height: 46px;
+  }
+  .hero-stage .bottle-wrap {
+    inset: 26%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage .orbit,
+  .hero-stage .orbit .ingredient,
+  .hero-stage .aura,
+  .hero-stage .bottle-wrap {
+    animation: none !important;
+  }
+  .hero-stage .aura {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
